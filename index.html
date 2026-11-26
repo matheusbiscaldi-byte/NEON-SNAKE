@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neon Snake</title>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="inlobby">
+<div id="loader" class="loader" role="status" aria-live="polite">
+  <div class="ltitle">Neon Snake</div>
+  <div class="bar"><i id="barfill"></i></div>
+  <div class="lpct" id="lpct">Carregando 0%</div>
+</div>
+<h1>Neon Snake</h1>
+<section id="lobby" class="lobby">
+  <div class="group"><h2>Seu nome</h2><input id="pname" type="text" maxlength="12" autocomplete="off" placeholder="Digite seu nome" aria-label="Seu nome"><div class="err" id="nameerr" role="alert"></div></div>
+  <div class="group"><h2>Modo de jogo</h2>
+    <div class="modes">
+      <button type="button" class="mode" data-mode="classic" aria-pressed="true"><b>Clássico</b><span>Paredes fatais. Bateu, acabou.</span></button>
+      <button type="button" class="mode" data-mode="infinite" aria-pressed="false"><b>Infinito</b><span>Sem barreiras. Saiu por um lado, volta pelo outro.</span></button>
+    </div>
+  </div>
+  <div class="group"><h2>Skin da cobra</h2><div class="skins" id="skins"></div></div>
+  <div class="rec">Recorde neste modo<b id="lbest">0</b></div>
+  <button id="play" type="button" class="play">Começar</button>
+  <div class="ranking"><h2 id="rankt">Ranking Clássico</h2><ol id="ranklist"></ol><p class="rankmsg" id="rankmsg">Carregando ranking…</p></div>
+</section>
+<div class="hud"><span>Jogador<b id="pn"></b></span><span>Pontos<b id="score">0</b></span><span>Recorde<b id="best">0</b></span></div>
+<div class="wrap">
+  <canvas id="c"></canvas>
+  <div class="overlay hide" id="ov">
+    <h2 id="ovt">Pronto?</h2>
+    <p id="ovp">Use as setas ou WASD.<br>No celular, deslize na tela.</p>
+    <button id="btn">Jogar</button>
+    <button id="menu" type="button" class="ghost">Voltar ao lobby</button>
+  </div>
+</div>
+<div class="hint">Espaço ou P pausa. Esc volta ao lobby.</div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
